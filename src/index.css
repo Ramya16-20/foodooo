@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stage: #0B0908;
+  --color-text-primary: #F3ECE2;
+  --color-text-quiet: rgba(243, 236, 226, 0.55);
+  --color-ember: #E8432E;
+  --color-turmeric: #E3A63E;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'General Sans', sans-serif;
+}
+
+:root {
+  --stage: #0B0908;
+  --text-primary: #F3ECE2;
+  --text-quiet: rgba(243, 236, 226, 0.55);
+  --ember: #E8432E;
+  --turmeric: #E3A63E;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'General Sans', sans-serif;
+}
+
+body {
+  background-color: var(--stage);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessibility focus ring floor: 2px solid #E3A63E, 2px offset */
+*:focus-visible {
+  outline: 2px solid #E3A63E !important;
+  outline-offset: 2px !important;
+}
+
+/* Fraunces headline utility with italic emphasis */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-display em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--turmeric);
+}
+
+/* Custom scrollbar for dish rail and main viewport */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0908;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 236, 226, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(227, 166, 62, 0.4);
+}
+
+/* Glass nav pill rule: Glass/blur reserved ONLY for the floating nav pill */
+.glass-nav-pill {
+  background: rgba(11, 9, 8, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(243, 236, 226, 0.08);
+}
+
+/* Organic ambient SVG morphing blob animations */
+@keyframes blob-morph-1 {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+  50% { border-radius: 30% 60% 70% 30% / 50% 60% 30% 60%; transform: rotate(180deg) scale(1.1); }
+}
+
+@keyframes blob-morph-2 {
+  0%, 100% { border-radius: 40% 60% 60% 40% / 70% 30% 50% 50%; transform: rotate(0deg) scale(1.05); }
+  50% { border-radius: 70% 30% 40% 60% / 30% 70% 60% 40%; transform: rotate(-180deg) scale(0.95); }
+}
+
+.animate-blob-1 {
+  animation: blob-morph-1 18s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+  animation: blob-morph-2 24s ease-in-out infinite;
+}
+
+/* Prefers-reduced-motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-blob-1, .animate-blob-2 {
+    animation: none !important;
+  }
+}

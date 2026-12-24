@@ -20,9 +20,9 @@ Not yet. `src/lib/searchDishes.ts` performs transparent keyword and phrase match
 
 It is a legacy folder name that all media paths reference (`/referance/...`). Renaming it requires updating every reference in the source and docs; it has been left as-is to avoid breaking paths.
 
-### Why is the JavaScript bundle over 1 MB?
+### How big is the JavaScript bundle?
 
-Three.js, GSAP, Framer Motion, and Lenis currently ship in the main eager chunk. See `docs/PERFORMANCE.md` and `ROADMAP.md` for the planned code-splitting work.
+The Three.js Mood Ember is lazy-loaded: the initial JS chunk is about 507 kB (~167 kB gzip) and the deferred 3D chunk is about 528 kB (~133 kB gzip). GSAP/ScrollTrigger, Framer Motion, Lenis, and React remain in the initial bundle. See `docs/PERFORMANCE.md` and `ROADMAP.md` for further code-splitting work.
 
 ### How do I run the project locally?
 

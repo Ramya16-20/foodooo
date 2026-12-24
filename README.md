@@ -1,32 +1,147 @@
-# React + TypeScript + Vite
+# Foodooo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Food that understands how your day felt.**
 
-Currently, two official plugins are available:
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-foodooo--ten.vercel.app-E3A63E?style=flat-square&labelColor=0B0908)](https://foodooo-ten.vercel.app)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=0B0908)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=0B0908)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=0B0908)](https://vite.dev)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=0B0908)](https://foodooo-ten.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinematic one-page web experience. Instead of scrolling through endless identical menus, you start with how you feel — **Tired**, **Healthy**, or **Celebratory** — and the interface curates dishes, nutrition profiles, delivery telemetry, and a product roadmap around that state.
 
-## React Compiler
+> **Status:** This repository contains the interactive front-end prototype. The AI prompt parser, menu data, and live tracking feed are demo interactions powered by local data and media assets.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Foodooo hero section](docs/screenshots/hero.png)
 
-## Expanding the Oxlint configuration
+## Live Demo
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+**https://foodooo-ten.vercel.app**
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Highlights
+
+- **Mood-aware curation** — Three emotional states shape the hero visuals, dish rail, and interactive Mood Ember. Each of the six demo dishes includes calories, macros, prep time, and a mood profile.
+- **Reactive 3D Mood Ember** — A Three.js scene with custom GLSL shaders morphs between liquid blob, crystal orb, and stellar star states as the mood changes, with graceful WebGL and reduced-motion fallbacks.
+- **Natural-language search** — Type prompts such as “wagyu beef udon for rainy evening fatigue” or use curated prompt chips. Results are matched transparently against local dish keywords, names, descriptions, and mood profiles.
+- **Live thermal telemetry** — A four-stage order timeline (Confirmed → Preparing → Picked Up → Arriving) with autoplay, manual stage switching, thermal readings, ambient video clips, and freshness metrics.
+- **Cinematic scroll experience** — Lenis smooth scrolling, GSAP ScrollTrigger reveals, Framer Motion transitions, and a parallax hero built for both desktop and mobile.
+- **Accessible by default** — Visible focus rings, semantic sections, reduced-motion support, and text alternatives for decorative visuals.
+- **Production-ready deployment** — Vercel configuration with SPA rewrites and a typed production build.
+
+## Screenshots
+
+| Mood Rail | AI Search |
+| --- | --- |
+| ![Mood rail with curated dishes](docs/screenshots/mood-rail.png) | ![AI search results](docs/screenshots/ai-search.png) |
+
+| Live Telemetry | Product Roadmap |
+| --- | --- |
+| ![Live tracking telemetry](docs/screenshots/live-tracking.png) | ![Product roadmap](docs/screenshots/roadmap.png) |
+
+<p align="center">
+  <img src="docs/screenshots/hero-mobile.png" alt="Foodooo mobile hero" width="320" />
+</p>
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| UI | React 19, TypeScript 6 |
+| Build tool | Vite 8 |
+| Styling | Tailwind CSS 4, PostCSS, Autoprefixer |
+| 3D graphics | Three.js, custom GLSL shaders |
+| Motion | GSAP + ScrollTrigger, Framer Motion, Lenis |
+| Icons | Lucide React |
+| Linting | Oxlint |
+| Hosting | Vercel |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js `20.19+` (or `22.12+`)
+- npm `10+`
+
+### Run locally
+
+```bash
+git clone https://github.com/Ramya16-20/Foodooo.git
+cd Foodooo
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Available scripts
+
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server with HMR |
+| `npm run build` | Type-check with `tsc -b` and build for production into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint across the project |
+
+## Project Structure
+
+```text
+Foodooo/
+├── docs/
+│   ├── ARCHITECTURE.md        # Component, state, motion, and asset architecture
+│   └── screenshots/           # README product captures
+├── public/
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── referance/             # Demo clips, dish imagery, and product PRD
+├── src/
+│   ├── assets/                # Logo and hero artwork
+│   ├── components/
+│   │   ├── MoodEmber/         # Three.js WebGL ember and fallback renderer
+│   │   ├── AISearchSection.tsx
+│   │   ├── Footer.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── LiveTrackingSection.tsx
+│   │   ├── MoodRailSection.tsx
+│   │   ├── Navbar.tsx
+│   │   └── RoadmapSection.tsx
+│   ├── data/dishes.ts         # Demo dish catalogue and metadata
+│   ├── App.tsx                # Page composition, mood state, scroll orchestration
+│   ├── index.css              # Tailwind theme tokens, focus styles, utilities
+│   └── main.tsx               # Application entry point
+├── index.html
+├── tailwind.config.js
+├── vite.config.ts
+└── vercel.json
+```
+
+## Deployment
+
+The project is deployed on Vercel at **https://foodooo-ten.vercel.app**.
+
+To deploy your own copy:
+
+1. Import this repository into Vercel.
+2. Use the detected Vite preset with build command `npm run build` and output directory `dist`.
+3. `vercel.json` already applies the SPA rewrite so every route resolves to `index.html`.
+
+## Roadmap
+
+| Phase | Status | Focus |
+| --- | --- | --- |
+| **01 — Mood Discovery & Telemetry Relay** | Live in MVP | Mood Ember GLSL shader, natural prompt parser, milestone telemetry |
+| **02 — Multi-Restaurant Single Cart & Split Settlements** | In development · Q3 2026 | Multi-merchant cart, Web3 and card split payments, synchronized courier dispatch |
+| **03 — Vision AI Plate Recognition & Metabolic Wearable Sync** | Research · Q1 2027 | Vision AI macro classifier, Oura / Apple Health sync, predictive merchant batching |
+
+See the live Roadmap section on the site, or read the product requirements in [`public/referance/Foodooo_Master_PRD.pdf`](public/referance/Foodooo_Master_PRD.pdf).
+
+## Architecture Documentation
+
+For a deeper look at component responsibilities, state flow, motion orchestration, accessibility, and asset handling, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Author
+
+Built and maintained by **Ramya** ([@Ramya16-20](https://github.com/Ramya16-20)).
+
+## License
+
+Released under the [MIT License](LICENSE).

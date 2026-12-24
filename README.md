@@ -50,6 +50,7 @@ Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinema
 - **Cinematic scroll experience** — Lenis smooth scrolling, GSAP ScrollTrigger reveals, Framer Motion transitions, and a parallax hero built for both desktop and mobile.
 - **Accessible by default** — Visible focus rings, semantic sections, reduced-motion support, and text alternatives for decorative visuals.
 - **Production-ready deployment** — Vercel configuration with SPA rewrites and a typed production build.
+- **Tested and CI-checked** — Vitest unit tests cover dish search and catalogue integrity, while GitHub Actions runs lint, tests, and a production build on every pull request.
 
 ## Screenshots
 

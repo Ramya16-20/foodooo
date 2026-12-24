@@ -1,0 +1,18 @@
+{
+  "name": "Foodooo — Mood-Aware Food Delivery",
+  "short_name": "Foodooo",
+  "description": "Food that understands how your day felt. An AI-driven, mood-aware food delivery experience.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0908",
+  "theme_color": "#0B0908",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

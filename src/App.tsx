@@ -64,9 +64,15 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#0B0908] text-[#F3ECE2] selection:bg-[#E8432E] selection:text-[#0B0908]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#E3A63E] focus:text-[#0B0908] focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest"
+      >
+        Skip to content
+      </a>
       <Navbar activeMood={activeMood} setActiveMood={setActiveMood} />
 
-      <main>
+      <main id="main-content">
         <HeroSection activeMood={activeMood} setActiveMood={setActiveMood} />
         <MoodRailSection activeMood={activeMood} setActiveMood={setActiveMood} />
         <AISearchSection />

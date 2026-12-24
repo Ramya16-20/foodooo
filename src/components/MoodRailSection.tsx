@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { DISHES } from '../data/dishes';
 import type { Dish } from '../data/dishes';
@@ -16,6 +16,17 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
 
   const filteredDishes = DISHES.filter((d) => d.mood === activeMood);
+
+  useEffect(() => {
+    if (!selectedDish) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedDish(null);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedDish]);
 
   return (
     <section
@@ -165,7 +176,15 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
       {/* Dish Detail Telemetry Modal */}
       <AnimatePresence>
         {selectedDish && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0908]/90 backdrop-blur-md">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="dish-modal-title"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setSelectedDish(null);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0908]/90 backdrop-blur-md"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -175,11 +194,13 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
             >
               {/* Close Button */}
               <button
+                type="button"
+                autoFocus
                 onClick={() => setSelectedDish(null)}
                 className="absolute top-4 right-4 text-[#F3ECE2]/60 hover:text-[#F3ECE2] p-2"
                 aria-label="Close dish telemetry modal"
               >
-                <X size={20} />
+                <X aria-hidden="true" size={20} />
               </button>
 
               {/* Modal Dish Image Banner */}
@@ -194,7 +215,7 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
                   <div className="text-[10px] font-mono tracking-widest text-[#E3A63E] uppercase mb-1">
                     TELEMETRY_REPORT // {selectedDish.id.toUpperCase()}
                   </div>
-                  <h3 className="font-display text-3xl sm:text-4xl text-[#F3ECE2]">
+                  <h3 id="dish-modal-title" className="font-display text-3xl sm:text-4xl text-[#F3ECE2]">
                     {selectedDish.name}
                   </h3>
                 </div>
@@ -255,6 +276,7 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
                   Dispatch to Thermal Vault
                 </a>
                 <button
+                  type="button"
                   onClick={() => setSelectedDish(null)}
                   className="px-6 py-3.5 border border-[#F3ECE2]/20 text-[#F3ECE2]/70 font-mono text-xs tracking-widest uppercase hover:text-[#F3ECE2] hover:border-[#F3ECE2]/50 transition-colors"
                 >

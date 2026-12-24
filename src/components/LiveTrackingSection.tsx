@@ -102,7 +102,10 @@ export const LiveTrackingSection: React.FC = () => {
           <div className="flex items-center gap-3 font-mono text-xs text-[#F3ECE2]/60">
             <span>Auto-relay:</span>
             <button
+              type="button"
               onClick={() => setIsAutoPlay(!isAutoPlay)}
+              aria-pressed={isAutoPlay}
+              aria-label={isAutoPlay ? 'Pause auto-advancing telemetry' : 'Resume auto-advancing telemetry'}
               className={`px-3 py-1 border text-[10px] tracking-widest uppercase transition-colors ${
                 isAutoPlay
                   ? 'border-[#E3A63E] text-[#E3A63E] bg-[#E3A63E]/10'
@@ -191,6 +194,7 @@ export const LiveTrackingSection: React.FC = () => {
               ref={videoRef}
               src={steps[activeStep].video}
               poster={steps[activeStep].poster}
+              aria-hidden="true"
               className="w-full h-full object-cover filter contrast-110 brightness-95"
               autoPlay
               loop
@@ -206,11 +210,13 @@ export const LiveTrackingSection: React.FC = () => {
 
             <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => setIsMuted(!isMuted)}
+                aria-label={isMuted ? 'Unmute preview video' : 'Mute preview video'}
                 className="p-2 rounded bg-[#0B0908]/80 text-[#F3ECE2]/80 hover:text-[#E3A63E] border border-[#F3ECE2]/20 backdrop-blur-md"
                 title={isMuted ? 'Unmute Video' : 'Mute Video'}
               >
-                {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                {isMuted ? <VolumeX aria-hidden="true" size={14} /> : <Volume2 aria-hidden="true" size={14} />}
               </button>
             </div>
 
@@ -247,21 +253,21 @@ export const LiveTrackingSection: React.FC = () => {
             <div className="space-y-3 font-mono text-xs border-t border-[#F3ECE2]/10 pt-6">
               <div className="flex items-center justify-between p-3 border border-[#F3ECE2]/10 bg-[#F3ECE2]/5">
                 <span className="flex items-center gap-2 text-[#F3ECE2]/70">
-                  <Thermometer size={15} className="text-[#E3A63E]" /> Active Thermal Reading
+                  <Thermometer aria-hidden="true" size={15} className="text-[#E3A63E]" /> Active Thermal Reading
                 </span>
                 <span className="text-[#E3A63E] font-bold">{steps[activeStep].temp}</span>
               </div>
 
               <div className="flex items-center justify-between p-3 border border-[#F3ECE2]/10 bg-[#F3ECE2]/5">
                 <span className="flex items-center gap-2 text-[#F3ECE2]/70">
-                  <ShieldCheck size={15} className="text-[#4E9F6E]" /> Freshness Seal Verification
+                  <ShieldCheck aria-hidden="true" size={15} className="text-[#4E9F6E]" /> Freshness Seal Verification
                 </span>
                 <span className="text-[#4E9F6E] font-bold">99.4% OPTIMAL</span>
               </div>
 
               <div className="flex items-center justify-between p-3 border border-[#F3ECE2]/10 bg-[#F3ECE2]/5">
                 <span className="flex items-center gap-2 text-[#F3ECE2]/70">
-                  <Clock size={15} className="text-[#E8432E]" /> Dispatch Timestamp
+                  <Clock aria-hidden="true" size={15} className="text-[#E8432E]" /> Dispatch Timestamp
                 </span>
                 <span className="text-[#F3ECE2]">19:24:00 GMT</span>
               </div>
@@ -273,10 +279,10 @@ export const LiveTrackingSection: React.FC = () => {
                   {steps.map((s) => (
                     <button
                       key={s.id}
-                      onClick={() => {
-                        setActiveStep(s.id);
-                        setIsAutoPlay(false);
-                      }}
+                      type="button"
+                      aria-pressed={activeStep === s.id}
+                      aria-label={`Switch to stage ${s.id + 1}: ${s.title}`}
+                      onClick={() => selectStep(s.id)}
                       className={`px-3 py-1 text-[10px] font-mono border transition-all ${
                         activeStep === s.id
                           ? 'border-[#E3A63E] text-[#E3A63E] bg-[#E3A63E]/10 font-bold'

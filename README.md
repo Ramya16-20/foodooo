@@ -1,7 +1,14 @@
 # Foodooo
 
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Foodooo — Food that understands how your day felt" width="100%" />
+</p>
+
 **Food that understands how your day felt.**
 
+[![CI](https://github.com/Ramya16-20/foodooo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ramya16-20/foodooo/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ramya16-20/foodooo?style=flat-square&labelColor=0B0908&color=E3A63E)](https://github.com/Ramya16-20/foodooo/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-E3A63E?style=flat-square&labelColor=0B0908)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-foodooo--ten.vercel.app-E3A63E?style=flat-square&labelColor=0B0908)](https://foodooo-ten.vercel.app)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=0B0908)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=0B0908)](https://www.typescriptlang.org)

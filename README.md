@@ -76,6 +76,9 @@ Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinema
 | Motion | GSAP + ScrollTrigger, Framer Motion, Lenis |
 | Icons | Lucide React |
 | Linting | Oxlint |
+| Testing | Vitest 5 |
+| CI | GitHub Actions |
+| Dependency updates | Dependabot |
 | Hosting | Vercel |
 
 ## Getting Started

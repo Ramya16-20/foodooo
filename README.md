@@ -21,7 +21,7 @@ Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinema
 ## Highlights
 
 - **Mood-aware curation** — Three emotional states shape the hero visuals, dish rail, and interactive Mood Ember. Each of the six demo dishes includes calories, macros, prep time, and a mood profile.
-- **Reactive 3D Mood Ember** — A Three.js scene with custom GLSL shaders morphs between liquid blob, crystal orb, and stellar star states as the mood changes, with graceful WebGL and reduced-motion fallbacks.
+- **Reactive 3D Mood Ember** — A Three.js scene using `MeshPhysicalMaterial` and procedural vertex displacement morphs between liquid blob, crystal orb, and stellar star states as the mood changes, with WebGL and reduced-motion SVG fallbacks.
 - **Natural-language search** — Type prompts such as “wagyu beef udon for rainy evening fatigue” or use curated prompt chips. Results are matched transparently against local dish keywords, names, descriptions, and mood profiles.
 - **Live thermal telemetry** — A four-stage order timeline (Confirmed → Preparing → Picked Up → Arriving) with autoplay, manual stage switching, thermal readings, ambient video clips, and freshness metrics.
 - **Cinematic scroll experience** — Lenis smooth scrolling, GSAP ScrollTrigger reveals, Framer Motion transitions, and a parallax hero built for both desktop and mobile.
@@ -49,7 +49,7 @@ Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinema
 | UI | React 19, TypeScript 6 |
 | Build tool | Vite 8 |
 | Styling | Tailwind CSS 4, PostCSS, Autoprefixer |
-| 3D graphics | Three.js, custom GLSL shaders |
+| 3D graphics | Three.js physical materials + procedural vertex displacement |
 | Motion | GSAP + ScrollTrigger, Framer Motion, Lenis |
 | Icons | Lucide React |
 | Linting | Oxlint |

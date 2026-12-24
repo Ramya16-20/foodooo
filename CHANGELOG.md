@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Planned
 
-- Code splitting for the Three.js and animation bundles
+- Further vendor code splitting for GSAP, Framer Motion, and Lenis
 - Compressed WebP/AVIF dish imagery and optimized delivery clips
 - Expanded accessibility automation and component tests
 - Real AI search and order-tracking integrations
@@ -33,14 +33,21 @@ The first tagged release packages the Foodooo interactive front-end prototype as
 - README with live demo links, product screenshots, setup steps, and project structure
 - MIT license and package metadata
 - `.editorconfig`, `.gitattributes`, and `.nvmrc` for consistent local setup
-- Branded 1280×640 social preview image
+- Branded 1280×640 banner in `docs/assets/banner.png`
+- Open Graph and Twitter card metadata, canonical URL, theme color, and JSON-LD structured data
+- `public/og-image.png`, `robots.txt`, `sitemap.xml`, and `site.webmanifest`
+- Accessibility improvements: skip-to-content link, semantic nav label, mood control label, `aria-pressed` states, keyboard-operable dish and telemetry cards, dialog semantics with Escape/backdrop dismissal, labeled search input and live result count, and labeled video controls
+- Lazy-loaded dish and search images with async decoding
+- `docs/DESIGN_SYSTEM.md`, `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/PERFORMANCE.md`, `docs/ASSETS.md`, and `docs/FAQ.md`
 
 ### Changed
 
 - Replaced default Vite README with project-specific documentation
-- Refactored keyword matching out of `AISearchSection` into `src/lib/searchDishes.ts`
-- Replaced the deprecated `THREE.Clock` usage with `THREE.Timer`
-- Removed redundant word-matching branch from dish search logic
+- Refactored keyword matching out of `AISearchSection` into `src/lib/searchDishes.ts` and removed a redundant word-matching branch
+- Replaced deprecated `THREE.Clock` usage with `THREE.Timer`
+- Lazy-loaded the Three.js Mood Ember with `React.lazy` and a sized `Suspense` fallback, reducing the initial JS chunk from ~1,032 kB to ~507 kB
+- Aligned footer and roadmap copy with the actual Three.js renderer
+- Added explicit `type="button"` to all interactive buttons
 
 ### Removed
 

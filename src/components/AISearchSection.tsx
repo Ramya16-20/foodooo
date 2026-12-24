@@ -38,7 +38,7 @@ export const AISearchSection: React.FC = () => {
         {/* Section Index Header */}
         <div className="reveal flex items-center gap-3 mb-4">
           <span className="text-[11px] font-mono tracking-widest text-[#E3A63E] uppercase flex items-center gap-2">
-            <Sparkles size={13} className="text-[#E3A63E]" />
+            <Sparkles aria-hidden="true" size={13} className="text-[#E3A63E]" />
             03 / INTELLIGENCE ENGINE
           </span>
           <span className="w-12 h-[1px] bg-[#E3A63E]/40" />
@@ -62,18 +62,21 @@ export const AISearchSection: React.FC = () => {
         <div className="reveal relative max-w-3xl mb-6">
           <div className="relative flex items-center bg-[#0B0908] border border-[#F3ECE2]/20 focus-within:border-[#E3A63E] transition-colors duration-300 shadow-2xl">
             <div className="pl-6 text-[#E3A63E]">
-              <Search size={22} />
+              <Search aria-hidden="true" size={22} />
             </div>
             <input
               type="text"
               value={query}
               onChange={handleInputChange}
+              aria-label="Describe your mood, craving, or how your day felt"
               placeholder="e.g. 'wagyu beef udon for rainy evening' or 'cyber spirulina superfood'..."
               className="w-full bg-transparent px-5 py-5 text-lg font-body text-[#F3ECE2] placeholder-[#F3ECE2]/30 focus:outline-none"
             />
             {query && (
               <button
+                type="button"
                 onClick={() => setQuery('')}
+                aria-label="Clear search query"
                 className="pr-6 text-xs font-mono text-[#F3ECE2]/50 hover:text-[#F3ECE2]"
               >
                 CLEAR
@@ -88,6 +91,7 @@ export const AISearchSection: React.FC = () => {
           {presets.map((p, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => handlePresetClick(p)}
               className="px-4 py-2 rounded-full border border-[#F3ECE2]/15 bg-[#F3ECE2]/5 text-xs font-mono text-[#F3ECE2]/70 hover:text-[#E3A63E] hover:border-[#E3A63E]/50 transition-colors duration-300 text-left"
             >
@@ -110,7 +114,7 @@ export const AISearchSection: React.FC = () => {
                 <span>
                   RESULTS MATCHING: <strong className="text-[#E3A63E]">"{query}"</strong>
                 </span>
-                <span>{searchResults.length} DISHES FOUND</span>
+                <span role="status" aria-live="polite">{searchResults.length} DISHES FOUND</span>
               </div>
 
               {searchResults.length === 0 ? (
@@ -154,7 +158,7 @@ export const AISearchSection: React.FC = () => {
                         <div className="flex items-center justify-between pt-3 border-t border-[#F3ECE2]/10 text-[11px] font-mono text-[#E3A63E]">
                           <span>{dish.calories} cal · P:{dish.macros.protein} C:{dish.macros.carbs}</span>
                           <a href="#mood-rail" className="flex items-center gap-1 hover:underline">
-                            Inspect <ArrowUpRight size={12} />
+                            Inspect <ArrowUpRight aria-hidden="true" size={12} />
                           </a>
                         </div>
                       </div>

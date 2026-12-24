@@ -19,6 +19,22 @@ Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinema
 
 > **Status:** This repository contains the interactive front-end prototype. The AI prompt parser, menu data, and live tracking feed are demo interactions powered by local data and media assets.
 
+## Table of Contents
+
+- [Live Demo](#live-demo)
+- [Highlights](#highlights)
+- [Screenshots](#screenshots)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Roadmap](#roadmap)
+- [Documentation](#documentation)
+- [Community](#community)
+- [Author](#author)
+- [License](#license)
+
 ![Foodooo hero section](docs/screenshots/hero.png)
 
 ## Live Demo

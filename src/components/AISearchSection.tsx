@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { DISHES } from '../data/dishes';
+import { searchDishes } from '../lib/searchDishes';
 import { Search, Sparkles, ArrowUpRight } from 'lucide-react';
 
 export const AISearchSection: React.FC = () => {
@@ -14,18 +15,7 @@ export const AISearchSection: React.FC = () => {
     'loaded truffle cheese fries for big win celebration',
   ];
 
-  // Simple, transparent keyword matching against demo dish dataset
-  const searchResults = DISHES.filter((dish) => {
-    if (!query.trim()) return false;
-    const q = query.toLowerCase();
-    return (
-      dish.keywords.some((k) => q.includes(k)) ||
-      dish.name.toLowerCase().includes(q) ||
-      dish.description.toLowerCase().includes(q) ||
-      dish.moodProfile.toLowerCase().includes(q) ||
-      q.split(' ').some((word) => word.length > 2 && dish.keywords.includes(word))
-    );
-  });
+  const searchResults = searchDishes(DISHES, query);
 
   const handlePresetClick = (preset: string) => {
     setQuery(preset);

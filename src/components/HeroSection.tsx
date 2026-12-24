@@ -95,6 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       {/* Ambient Parallax Stitched Video Layer with Reference Clip */}
       <motion.div
+        aria-hidden="true"
         style={{ y: videoY, scale: videoScale }}
         className="absolute inset-0 z-0 pointer-events-none opacity-25 overflow-hidden transition-opacity duration-700"
       >
@@ -129,7 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="flex items-center gap-3 mb-6"
           >
             <span className="text-[11px] font-mono tracking-widest text-[#E3A63E] uppercase flex items-center gap-2">
-              <Sparkles size={13} className="text-[#E3A63E] animate-pulse" />
+              <Sparkles aria-hidden="true" size={13} className="text-[#E3A63E] animate-pulse" />
               01 / Ambient Discovery
             </span>
             <span className="w-8 h-[1px] bg-[#E3A63E]/40" />
@@ -179,7 +180,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 return (
                   <button
                     key={m}
+                    type="button"
                     onClick={() => setActiveMood(m)}
+                    aria-pressed={isActive}
                     className={`px-5 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all duration-300 ${
                       isActive
                         ? m === 'healthy'
@@ -207,7 +210,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex items-center justify-between mb-3 px-1 text-[10px] font-mono text-[#F3ECE2]/50 uppercase tracking-widest">
               <span>Curated Dishes ({activeMood.toUpperCase()})</span>
               <a href="#mood-rail" className="text-[#E3A63E] hover:underline flex items-center gap-1">
-                View Rail <Eye size={10} />
+                View Rail <Eye aria-hidden="true" size={10} />
               </a>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -244,11 +247,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             <div className="flex items-center gap-3">
               <button
+                type="button"
                 onClick={togglePlayPause}
                 className="p-2.5 rounded-full border border-[#E3A63E]/40 text-[#E3A63E] hover:bg-[#E3A63E] hover:text-[#0B0908] transition-colors"
                 title={isPlaying ? 'Pause Background' : 'Play Background'}
+                aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
               >
-                {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+                {isPlaying ? <Pause aria-hidden="true" size={14} /> : <Play aria-hidden="true" size={14} />}
               </button>
               <div className="font-mono text-xs text-[#F3ECE2]/70">
                 <span className="text-[10px] text-[#F3ECE2]/40 block uppercase">Cinematic Feed</span>
@@ -260,7 +265,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {videoClips.map((_clip, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => setCurrentClipIndex(idx)}
+                  aria-pressed={currentClipIndex === idx}
+                  aria-label={`Show clip ${idx + 1}: ${videoClips[idx].label}`}
                   className={`px-2.5 py-1 text-[10px] font-mono transition-colors rounded ${
                     currentClipIndex === idx
                       ? 'bg-[#E3A63E] text-[#0B0908] font-bold'
@@ -294,7 +302,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ).map((mode) => (
               <button
                 key={mode.id}
+                type="button"
                 onClick={() => setEmberMode(mode.id)}
+                aria-pressed={emberMode === mode.id}
                 className={`px-3 py-1 rounded-full text-[10px] font-mono tracking-wider uppercase transition-colors ${
                   emberMode === mode.id
                     ? 'bg-[#E3A63E] text-[#0B0908] font-bold shadow-[0_0_12px_rgba(227,166,62,0.4)]'
@@ -311,7 +321,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Reference Imagery & HUD Overlay Tag on Ember */}
           <div className="absolute bottom-2 right-2 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded border border-[#F3ECE2]/10 bg-[#0B0908]/90 text-[10px] font-mono text-[#F3ECE2]/60 backdrop-blur-sm">
-            <Flame size={12} className="text-[#E3A63E] animate-bounce" />
+            <Flame aria-hidden="true" size={12} className="text-[#E3A63E] animate-bounce" />
             NOISE_CORE // {emberMode.toUpperCase()} // FREQ {activeMood.toUpperCase()}
           </div>
         </div>

@@ -1,8 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { MoodEmberCanvas } from './MoodEmber/MoodEmberCanvas';
 import { DISHES } from '../data/dishes';
 import { Flame, Play, Pause, Sparkles, Eye } from 'lucide-react';
+
+const MoodEmberCanvas = lazy(() =>
+  import('./MoodEmber/MoodEmberCanvas').then((module) => ({ default: module.MoodEmberCanvas }))
+);
 
 interface HeroSectionProps {
   activeMood: 'tired' | 'healthy' | 'celebratory';
@@ -316,8 +319,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ))}
           </div>
 
-          {/* The Mood Ember WebGL Canvas */}
-          <MoodEmberCanvas mood={activeMood} emberMode={emberMode} />
+          {/* The Mood Ember WebGL Canvas (lazy-loaded to keep the initial bundle lean) */}
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="relative w-full h-[380px] sm:h-[500px] md:h-[600px] flex items-center justify-center pointer-events-none"
+              >
+                <div className="w-56 h-56 rounded-full bg-[radial-gradient(circle_at_35%_30%,#F5C045,#E3A63E_45%,#A03C28_100%)] opacity-60 blur-sm animate-pulse-slow" />
+              </div>
+            }
+          >
+            <MoodEmberCanvas mood={activeMood} emberMode={emberMode} />
+          </Suspense>
 
           {/* Reference Imagery & HUD Overlay Tag on Ember */}
           <div className="absolute bottom-2 right-2 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded border border-[#F3ECE2]/10 bg-[#0B0908]/90 text-[10px] font-mono text-[#F3ECE2]/60 backdrop-blur-sm">

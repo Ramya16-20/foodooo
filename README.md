@@ -115,12 +115,28 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ```text
 Foodooo/
+├── .github/
+│   ├── ISSUE_TEMPLATE/        # Bug report, feature request, and contact links
+│   ├── workflows/ci.yml       # Lint, test, and build pipeline
+│   ├── dependabot.yml         # Automated dependency updates
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
+│   ├── assets/banner.png      # README banner
+│   ├── screenshots/           # README product captures
 │   ├── ARCHITECTURE.md        # Component, state, motion, and asset architecture
-│   └── screenshots/           # README product captures
+│   ├── DESIGN_SYSTEM.md       # Tokens, typography, layout, and component patterns
+│   ├── TESTING.md             # Unit tests, manual QA, and CI checks
+│   ├── DEPLOYMENT.md          # Vercel setup and release checklist
+│   ├── PERFORMANCE.md         # Bundle and media profile
+│   ├── ASSETS.md              # Media inventory and credits
+│   └── FAQ.md
 ├── public/
 │   ├── favicon.svg
 │   ├── icons.svg
+│   ├── og-image.png           # Social preview image
+│   ├── robots.txt
+│   ├── site.webmanifest
+│   ├── sitemap.xml
 │   └── referance/             # Demo clips, dish imagery, and product PRD
 ├── src/
 │   ├── assets/                # Logo and hero artwork
@@ -133,15 +149,40 @@ Foodooo/
 │   │   ├── MoodRailSection.tsx
 │   │   ├── Navbar.tsx
 │   │   └── RoadmapSection.tsx
-│   ├── data/dishes.ts         # Demo dish catalogue and metadata
+│   ├── data/
+│   │   ├── dishes.ts          # Demo dish catalogue and metadata
+│   │   └── dishes.test.ts     # Catalogue integrity tests
+│   ├── lib/
+│   │   ├── searchDishes.ts    # Pure dish search matcher
+│   │   └── searchDishes.test.ts
 │   ├── App.tsx                # Page composition, mood state, scroll orchestration
 │   ├── index.css              # Tailwind theme tokens, focus styles, utilities
 │   └── main.tsx               # Application entry point
+├── .editorconfig
+├── .gitattributes
+├── .nvmrc
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── ROADMAP.md
+├── SECURITY.md
+├── SUPPORT.md
 ├── index.html
+├── package.json
 ├── tailwind.config.js
 ├── vite.config.ts
 └── vercel.json
 ```
+
+## Testing
+
+```bash
+npm test
+```
+
+The Vitest suite currently covers 16 tests across dish search (`src/lib/searchDishes.test.ts`) and catalogue integrity (`src/data/dishes.test.ts`). GitHub Actions runs lint, tests, and the production build on every push and pull request. See [`docs/TESTING.md`](docs/TESTING.md) for the manual QA checklist and planned browser tests.
 
 ## Deployment
 

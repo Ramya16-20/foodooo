@@ -140,7 +140,7 @@ Global `*:focus-visible` outlines use `2px solid #E3A63E` with a `2px` offset.
 
 ## Engineering Notes and Next Steps
 
-- **Bundle size:** the main JS bundle currently triggers Vite’s “larger than 500 kB” warning after minification (Three.js and animation libraries dominate). Lazy-loading the 3D scene or splitting vendor chunks would reduce initial JS.
+- **Bundle size:** the Mood Ember is lazy-loaded, which brings the initial JS chunk down to roughly 507 kB (about 167 kB gzip) plus a deferred Three.js chunk of about 528 kB (about 133 kB gzip). Vite still warns because both chunks exceed 500 kB; further vendor splitting would reduce that.
 - **Media weight:** demo clips and PNGs total roughly 55 MB in `public/referance/`. Compressing imagery to WebP/AVIF and re-encoding/shortening clips would materially improve load times.
-- **Testing and CI:** there is no automated test suite or CI workflow yet. Vitest for search/matching logic plus Playwright smoke tests and a GitHub Actions workflow (`lint`, `build`) would be sensible next additions.
+- **Testing and CI:** Vitest covers dish search and catalogue invariants (16 tests), and GitHub Actions runs lint, tests, and the production build on pushes and pull requests. Component interaction tests, accessibility automation (axe), and Playwright smoke tests are still open follow-ups.
 - **Real integrations:** order tracking, payments, and multi-merchant carts described in the roadmap are concept copy; the current repo is the marketing/UX prototype only.

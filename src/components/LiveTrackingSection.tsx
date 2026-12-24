@@ -54,6 +54,11 @@ export const LiveTrackingSection: React.FC = () => {
     },
   ];
 
+  const selectStep = (stepId: number) => {
+    setActiveStep(stepId);
+    setIsAutoPlay(false);
+  };
+
   // Auto-advance sequence for live demo feel
   useEffect(() => {
     if (!isAutoPlay) return;
@@ -128,9 +133,16 @@ export const LiveTrackingSection: React.FC = () => {
               return (
                 <div
                   key={step.id}
-                  onClick={() => {
-                    setActiveStep(step.id);
-                    setIsAutoPlay(false);
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isActive}
+                  aria-label={`Show stage ${step.id + 1}: ${step.title} - ${step.subtitle}`}
+                  onClick={() => selectStep(step.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      selectStep(step.id);
+                    }
                   }}
                   className={`reveal cursor-pointer p-6 border transition-all duration-500 bg-[#0B0908] ${
                     isActive

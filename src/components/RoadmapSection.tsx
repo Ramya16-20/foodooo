@@ -7,8 +7,8 @@ export const RoadmapSection: React.FC = () => {
       status: 'SURFACED IN LIVE MVP',
       badge: 'LIVE NOW',
       title: 'Mood Discovery & Telemetry Relay',
-      desc: 'Ambient GLSL Ember visualization, zero-friction natural language NLP search, and live thermal telemetry milestone tracking.',
-      details: ['Mood Ember GLSL Shader', 'Natural Prompt Parser', 'Milestone Telemetry'],
+      desc: 'Ambient Three.js Mood Ember visualization, zero-friction natural language search, and live thermal telemetry milestone tracking.',
+      details: ['Mood Ember 3D Visual', 'Natural Prompt Parser', 'Milestone Telemetry'],
     },
     {
       phase: 'PHASE 02',

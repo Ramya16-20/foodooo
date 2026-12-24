@@ -206,9 +206,27 @@ To deploy your own copy:
 
 See the live Roadmap section on the site, or read the product requirements in [`public/referance/Foodooo_Master_PRD.pdf`](public/referance/Foodooo_Master_PRD.pdf).
 
-## Architecture Documentation
+## Documentation
 
-For a deeper look at component responsibilities, state flow, motion orchestration, accessibility, and asset handling, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+| Guide | What it covers |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Component tree, state ownership, motion orchestration, Mood Ember internals, and known trade-offs |
+| [Design System](docs/DESIGN_SYSTEM.md) | Color tokens, typography, layout, motion, and accessibility patterns |
+| [Testing Guide](docs/TESTING.md) | Unit tests, manual QA checklist, and CI checks |
+| [Deployment Guide](docs/DEPLOYMENT.md) | Vercel setup, environment variables, caching, and rollbacks |
+| [Performance Notes](docs/PERFORMANCE.md) | Bundle and media profile plus optimization roadmap |
+| [Assets and Credits](docs/ASSETS.md) | Media inventory, fonts, icons, and third-party licenses |
+| [FAQ](docs/FAQ.md) | Common questions about the demo and project |
+| [Engineering Roadmap](ROADMAP.md) | Shipped, next, and later engineering work |
+| [Changelog](CHANGELOG.md) | Release history |
+
+## Community
+
+- [Contributing Guide](CONTRIBUTING.md) — development setup, branch and commit conventions, and pull request checklist
+- [Code of Conduct](CODE_OF_CONDUCT.md) — Contributor Covenant 2.1
+- [Security Policy](SECURITY.md) — how to report vulnerabilities privately
+- [Support](SUPPORT.md) — where to find help and documentation
+- [Issue templates](https://github.com/Ramya16-20/foodooo/issues/new/choose) — bug reports, feature requests, and contact links
 
 ## Author
 

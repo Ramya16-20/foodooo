@@ -12,7 +12,7 @@ index.html
     └── App.tsx                     ← shared mood state + scroll orchestration
         ├── Navbar.tsx              ← floating glass pill, mood cycler
         ├── HeroSection.tsx         ← headline, video clips, parallax, Mood Ember
-        │   └── MoodEmber/MoodEmberCanvas.tsx
+        │   └── MoodEmber/MoodEmberCanvas.tsx   (lazy-loaded via React.lazy + Suspense)
         │       └── MoodEmber/MoodEmberFallback.tsx
         ├── MoodRailSection.tsx     ← mood filter, dish cards, detail overlay
         ├── AISearchSection.tsx     ← prompt input and local dish matching
@@ -20,6 +20,12 @@ index.html
         ├── RoadmapSection.tsx      ← static phased roadmap
         └── Footer.tsx
 ```
+
+Supporting modules:
+
+- `src/lib/searchDishes.ts` — pure dish-matching function consumed by `AISearchSection`, covered by `src/lib/searchDishes.test.ts`.
+- `src/data/dishes.ts` — demo dish catalogue, validated by `src/data/dishes.test.ts`.
+- `public/` — static icons, social preview image, robots/sitemap/manifest files, and the `referance/` media folder.
 
 ## State Ownership
 
@@ -78,12 +84,14 @@ Normals are recomputed after displacement, the mesh rotates slowly, and the rend
 
 ## AI Search (Demo Implementation)
 
-`AISearchSection` is a transparent, client-side keyword matcher over `DISHES`:
+`AISearchSection` delegates matching to the pure `searchDishes(dishes, query)` helper in `src/lib/searchDishes.ts`:
 
-- It matches when a dish keyword is contained in the prompt, when the full query appears in the dish name, description, or mood profile, or when a query word longer than two characters is one of the dish keywords.
+- The query is trimmed and lowercased; empty or whitespace-only queries return `[]`.
+- A dish matches when any of its keywords is contained in the normalized prompt, or when the full normalized prompt appears in the dish name, description, or mood profile.
 - Preset prompt chips set the query and reveal results immediately.
 - Each result card shows the dish metadata and an illustrative confidence value (hard-coded in the UI).
 - The “AI” behavior is deterministic keyword matching. There is no model call or backend. Replacing this with a real NLP/LLM endpoint is a natural production upgrade.
+- `src/lib/searchDishes.test.ts` covers empty prompts, all four preset prompts, case-insensitivity, punctuation/whitespace trimming, each match rule, no-match behavior, and input immutability.
 
 ## Data and Assets
 

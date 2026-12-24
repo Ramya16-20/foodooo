@@ -51,7 +51,9 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => setActiveMood(item.id)}
+                  aria-pressed={isActive}
                   className={`px-5 py-2.5 rounded-full text-xs font-mono tracking-wider uppercase transition-all duration-300 ${
                     isActive
                       ? item.id === 'healthy'
@@ -82,7 +84,16 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
             {filteredDishes.map((dish, idx) => (
               <div
                 key={dish.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${dish.name}`}
                 onClick={() => setSelectedDish(dish)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedDish(dish);
+                  }
+                }}
                 className={`reveal group cursor-pointer relative bg-[#0B0908] border border-[#F3ECE2]/15 hover:border-[#E3A63E]/60 transition-all duration-500 rounded-none overflow-hidden p-6 sm:p-8 flex flex-col justify-between ${
                   idx === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-12 lg:gap-8' : ''
                 }`}

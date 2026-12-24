@@ -97,11 +97,12 @@ export const MoodEmberCanvas: React.FC<MoodEmberCanvasProps> = ({ mood, emberMod
     scene.add(mesh);
 
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const time = clock.getElapsedTime();
+      timer.update();
+      const time = timer.getElapsed();
 
       const effectiveMode = emberMode || (mood === 'tired' ? 'liquid' : mood === 'healthy' ? 'orb' : 'stellar');
       const amp = effectiveMode === 'liquid' ? 0.18 : effectiveMode === 'orb' ? 0.04 : 0.26;
@@ -153,6 +154,7 @@ export const MoodEmberCanvas: React.FC<MoodEmberCanvasProps> = ({ mood, emberMod
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      timer.dispose();
       window.removeEventListener('resize', handleResize);
       baseGeometry.dispose();
       material.dispose();

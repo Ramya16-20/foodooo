@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
               FOODOOO INC. // CINEMATIC MOOD CURATION
             </span>
             <p className="text-sm text-[#F3ECE2]/55 font-light leading-relaxed max-w-md">
-              Designed as a cinematic one-page scroll experience. Powered by GLSL simplex noise shaders, natural prompt parsing, and thermal culinary telemetry.
+              Designed as a cinematic one-page scroll experience. Powered by a reactive Three.js ember, natural prompt parsing, and thermal culinary telemetry.
             </p>
           </div>
 

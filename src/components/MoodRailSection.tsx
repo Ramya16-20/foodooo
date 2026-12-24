@@ -118,6 +118,8 @@ export const MoodRailSection: React.FC<MoodRailSectionProps> = ({
                   <img
                     src={dish.image}
                     alt={dish.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover filter brightness-90 contrast-110 group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0908] via-transparent to-transparent opacity-80" />

@@ -1,7 +1,36 @@
 {
   "name": "foodooo",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Foodooo — an AI-driven, mood-aware food delivery experience built with React, Three.js, and cinematic motion design.",
+  "homepage": "https://foodooo-ten.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ramya16-20/Foodooo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ramya16-20/Foodooo/issues"
+  },
+  "license": "MIT",
+  "author": "Ramya (https://github.com/Ramya16-20)",
+  "keywords": [
+    "food-tech",
+    "food-delivery",
+    "mood-aware",
+    "ai",
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "threejs",
+    "glsl",
+    "gsap",
+    "framer-motion",
+    "ui-ux"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -65,7 +65,7 @@ Foodooo is an AI-driven, mood-aware food delivery concept, presented as a cinema
 ### Run locally
 
 ```bash
-git clone https://github.com/Ramya16-20/Foodooo.git
+git clone https://github.com/Ramya16-20/foodooo.git
 cd Foodooo
 npm install
 npm run dev

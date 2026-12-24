@@ -6,10 +6,10 @@
   "homepage": "https://foodooo-ten.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ramya16-20/Foodooo.git"
+    "url": "git+https://github.com/Ramya16-20/foodooo.git"
   },
   "bugs": {
-    "url": "https://github.com/Ramya16-20/Foodooo/issues"
+    "url": "https://github.com/Ramya16-20/foodooo/issues"
   },
   "license": "MIT",
   "author": "Ramya (https://github.com/Ramya16-20)",

@@ -121,11 +121,16 @@ Global `*:focus-visible` outlines use `2px solid #E3A63E` with a `2px` offset.
 
 ## Accessibility Safeguards
 
+- A skip link at the top of `App` jumps keyboard users to `#main-content`.
 - Reduced-motion detection disables smooth scrolling/scroll reveals and swaps the WebGL ember for a static fallback.
 - Visible keyboard focus rings are enforced globally.
-- Sections use semantic `<section>`, `<header>`, `<nav>`, `<main>`, and `<footer>` landmarks with headings and accessible labels on icon-only controls.
-- Decorative canvas and background media are marked non-interactive / hidden from assistive tech where applicable.
-- Not yet covered: automated accessibility audits, full keyboard focus trapping in overlays, and contrast verification against WCAG AA.
+- Sections use semantic `<section>`, `<header>`, `<nav>`, `<main>`, and `<footer>` landmarks with headings; the primary nav and icon-only buttons have accessible labels.
+- Interactive controls use explicit `type="button"` and expose state with `aria-pressed` where relevant (mood selectors, ember geometry, clip switcher, autoplay toggle, telemetry stages).
+- Dish cards and telemetry stage cards are keyboard-operable with Enter and Space.
+- The dish detail overlay has `role="dialog"`, `aria-modal`, `aria-labelledby`, focus on its close button, Escape-to-close, and backdrop-click dismissal.
+- The AI search input has an accessible name, the clear button is labeled, and the result count is exposed as a polite live status region.
+- Decorative background video, canvas placeholders, and icons are hidden from assistive technology where appropriate.
+- Not yet covered: automated accessibility audits (for example axe in CI), a full focus trap with focus restoration in the dish dialog, and formal WCAG AA contrast verification.
 
 ## Build and Deployment
 

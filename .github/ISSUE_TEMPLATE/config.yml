@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live demo
+    url: https://foodooo-ten.vercel.app
+    about: Try Foodooo in your browser before opening an issue.
+  - name: Report a security vulnerability
+    url: https://github.com/Ramya16-20/foodooo/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: Read the documentation
+    url: https://github.com/Ramya16-20/foodooo#readme
+    about: Check setup, architecture, and FAQ docs for answers.

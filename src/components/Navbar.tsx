@@ -27,9 +27,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeMood, setActiveMood }) => 
   return (
     <header className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
       {/* Floating Glass Nav Pill */}
-      <nav className="glass-nav-pill pointer-events-auto rounded-full px-6 py-3 flex items-center justify-between gap-8 md:gap-12 max-w-4xl w-full transition-all duration-300 shadow-2xl">
+      <nav
+        aria-label="Primary"
+        className="glass-nav-pill pointer-events-auto rounded-full px-6 py-3 flex items-center justify-between gap-8 md:gap-12 max-w-4xl w-full transition-all duration-300 shadow-2xl"
+      >
         {/* Brand Mark */}
-        <a href="#hero" className="flex items-center gap-2 group">
+        <a href="#hero" aria-label="Foodooo home" className="flex items-center gap-2 group">
           <span className="font-display font-bold text-xl tracking-tight text-[#F3ECE2]">
             FOOD<em className="text-[#E3A63E]">OOO</em>
           </span>
@@ -57,11 +60,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeMood, setActiveMood }) => 
             Ember State:
           </span>
           <button
+            type="button"
             onClick={cycleMood}
             title="Click to cycle mood state"
+            aria-label={`Current ember state: ${activeMood}. Activate to cycle mood.`}
             className={`px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase border bg-[#0B0908]/80 ${getMoodColor()} transition-all duration-300 flex items-center gap-1.5 cursor-pointer`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-current animate-ping opacity-75" />
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-current animate-ping opacity-75" />
             {activeMood}
           </button>
         </div>

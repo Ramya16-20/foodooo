@@ -200,7 +200,7 @@ To deploy your own copy:
 
 | Phase | Status | Focus |
 | --- | --- | --- |
-| **01 — Mood Discovery & Telemetry Relay** | Live in MVP | Mood Ember GLSL shader, natural prompt parser, milestone telemetry |
+| **01 — Mood Discovery & Telemetry Relay** | Live in MVP | Mood Ember 3D visual, natural prompt parser, milestone telemetry |
 | **02 — Multi-Restaurant Single Cart & Split Settlements** | In development · Q3 2026 | Multi-merchant cart, Web3 and card split payments, synchronized courier dispatch |
 | **03 — Vision AI Plate Recognition & Metabolic Wearable Sync** | Research · Q1 2027 | Vision AI macro classifier, Oura / Apple Health sync, predictive merchant batching |
 

@@ -51,7 +51,7 @@ There is no global store or data-fetching layer. The application is fully client
 
 ## 3D Mood Ember
 
-`MoodEmberCanvas` renders a single Three.js mesh inside a transparent canvas:
+`MoodEmberCanvas` is lazy-loaded by `HeroSection` with `React.lazy` and `Suspense`, keeping Three.js out of the initial JavaScript chunk. While the chunk loads, a pulsing gradient placeholder reserves the stage area. The component renders a single Three.js mesh inside a transparent canvas:
 
 | Setting | Value |
 | --- | --- |
@@ -64,7 +64,7 @@ There is no global store or data-fetching layer. The application is fully client
 
 Mood controls the palette (for example `#D95338` / `#E3A63E` for tired, `#2E8B57` / `#4E9F6E` for healthy, `#E8432E` / `#F5C045` for celebratory).
 
-Each animation frame, vertex positions are displaced along their normals with a sine/cosine product driven by time and the active ember mode:
+A `THREE.Timer` provides elapsed time each animation frame (replacing the deprecated `THREE.Clock`), with `dispose()` called on cleanup. Vertex positions are displaced along their normals with a sine/cosine product driven by that time and the active ember mode:
 
 | Mode | Amplitude | Frequency |
 | --- | --- | --- |
@@ -74,13 +74,14 @@ Each animation frame, vertex positions are displaced along their normals with a 
 
 Normals are recomputed after displacement, the mesh rotates slowly, and the renderer draws the scene. Geometry, material, renderer, animation frame, and resize listener are disposed on unmount.
 
-**Fallback paths:**
+**Fallback and loading paths:**
 
-1. If `prefers-reduced-motion: reduce` matches, the 3D canvas is replaced by `MoodEmberFallback`.
-2. If `WebGLRenderer` creation throws, the component switches to the same fallback.
-3. `MoodEmberFallback` renders a layered, mood-colored CSS/SVG gradient blob using an SVG goo filter.
+1. While the lazy chunk loads, `Suspense` renders an `aria-hidden` pulsing gradient placeholder sized to the stage.
+2. If `prefers-reduced-motion: reduce` matches, the 3D canvas is replaced by `MoodEmberFallback`.
+3. If `WebGLRenderer` creation throws, the component switches to the same fallback.
+4. `MoodEmberFallback` renders a layered, mood-colored CSS/SVG gradient blob using an SVG goo filter.
 
-> **Note:** The footer’s marketing copy mentions “GLSL simplex noise shaders.” The current implementation is procedural vertex displacement on a `MeshPhysicalMaterial`, not a custom GLSL shader program.
+> **Note:** The renderer uses procedural vertex displacement on a `MeshPhysicalMaterial`, not a custom GLSL shader program. Footer and roadmap copy were aligned with that implementation in v0.1.0.
 
 ## AI Search (Demo Implementation)
 

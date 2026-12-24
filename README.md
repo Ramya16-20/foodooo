@@ -107,6 +107,8 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 | `npm run build` | Type-check with `tsc -b` and build for production into `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run Oxlint across the project |
+| `npm test` | Run the Vitest unit test suite once |
+| `npm run test:watch` | Re-run unit tests on file changes |
 
 ## Project Structure
 

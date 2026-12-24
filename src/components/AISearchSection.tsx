@@ -138,6 +138,8 @@ export const AISearchSection: React.FC = () => {
                       <img
                         src={dish.image}
                         alt={dish.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full sm:w-32 h-32 object-cover shrink-0 filter brightness-90 group-hover:scale-105 transition-transform"
                       />
                       <div className="flex-1">

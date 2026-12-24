@@ -188,6 +188,8 @@ The Vitest suite currently covers 16 tests across dish search (`src/lib/searchDi
 
 The project is deployed on Vercel at **https://foodooo-ten.vercel.app**.
 
+[<img src="https://vercel.com/button" alt="Deploy with Vercel" height="32" />](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRamya16-20%2Ffoodooo)
+
 To deploy your own copy:
 
 1. Import this repository into Vercel.

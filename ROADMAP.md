@@ -10,7 +10,11 @@ This file tracks engineering and documentation work in the repository. For the i
 - [x] Natural-language dish search
 - [x] Live thermal telemetry showcase
 - [x] Responsive editorial UI with reduced-motion support
-- [x] MIT license, README, screenshots, and architecture docs
+- [x] Lazy-loaded Three.js Mood Ember with sized Suspense fallback
+- [x] Lazy-loaded dish and search imagery with async decoding
+- [x] Accessibility pass: skip link, pressed states, keyboard-operable cards, dialog semantics, live result count
+- [x] SEO and PWA basics: Open Graph/Twitter cards, JSON-LD, canonical URL, robots.txt, sitemap, web manifest
+- [x] MIT license, README, screenshots, and architecture/design/testing/performance docs
 - [x] Vitest unit tests and coverage of search/catalogue rules
 - [x] GitHub Actions CI (lint, test, build)
 - [x] Dependabot for npm and GitHub Actions
@@ -18,7 +22,7 @@ This file tracks engineering and documentation work in the repository. For the i
 
 ## Next — v0.2.x
 
-- [ ] Lazy-load the Three.js Mood Ember to reduce initial JavaScript
+- [ ] Further vendor code splitting for GSAP, Framer Motion, and Lenis
 - [ ] Convert dish/hero imagery to WebP or AVIF with responsive `srcset`
 - [ ] Re-encode demo video clips to smaller H.264/AV1 files
 - [ ] Add component interaction tests with Testing Library
